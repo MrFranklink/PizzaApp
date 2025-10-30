@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule, JsonPipe } from '@angular/common';
 @Component({
+  standalone: true,
   selector: 'app-login',
-
+  imports:[FormsModule, CommonModule],
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
 })
@@ -11,17 +14,14 @@ export class Login {
   error:string='';
  
   constructor(private r: Router) {}
-  validate()
+  validate(f:any)
   {
-    var a = (document.getElementById("uid") as HTMLInputElement).value;
-    var b = (document.getElementById("pwd") as HTMLInputElement).value;
+   
 
-    console.log(a);
-    console.log(b);
 
-    if(a=="admin" && b=="admin")
+    if(f.uid=="admin" && f.pwd=="admin")
     { 
-      sessionStorage.setItem("uid",a);
+      sessionStorage.setItem("uid",f.uid);
      
       this.r.navigate(['menu']);
       this.error="Login Successful";

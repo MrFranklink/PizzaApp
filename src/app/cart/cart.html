@@ -1,6 +1,16 @@
 <p>cart works!</p>
-<img src="{{im}}" height="200" width="200"/><br>
+<img src="https://localhost:7123/{{im}}" height="200" width="200"/><br>
 {{pid}}<br>
 {{pname}}<br>
 {{desc}}<br>
 {{price}}<br>
+
+<form #frm="ngForm" (ngSubmit)="Buy(frm.value)">
+    <label>Enter Quantity</label>
+    <input type="text" name="qty" [(ngModel)]="q" class="form-control"/><br>
+    <input type="submit" value="Buy Now" class="btn btn-primary"/>
+</form>
+<div style="font-size: 20px">
+    Total: {{price * q}}
+</div>
+

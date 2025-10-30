@@ -8,6 +8,7 @@ import { Cart } from './cart/cart';
 import { PageNotFound } from './page-not-found/page-not-found';
 import { Pizzadata } from './pizzadata';
 import { myguardGuard } from './myguard-guard';
+import { Contactus } from './contactus/contactus';
 
 export const routes: Routes = [
     {
@@ -31,6 +32,11 @@ export const routes: Routes = [
         component: Cart,
         canActivate:[myguardGuard]
     },
+    {
+        path:'contact',
+        component:Contactus
+    },
+  
     {
         path:'**',
         component:PageNotFound,

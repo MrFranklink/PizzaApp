@@ -206,7 +206,7 @@
 
   <div class="menu-container">
     <div class="pizza-card" *ngFor="let item of pizza">
-      <img [src]="item.pimage" alt="{{ item.pizzaname }}">
+      <img src="https://localhost:7123/{{item.pimage}}" alt="{{ item.pizzaname }}">
       <h3>{{ item.pizzaname | uppercase }}</h3>
       <p>{{ item.description }}</p>
       <p class="price"><s>₹{{ item.price }}</s> ₹{{ item.price | discount:30}}</p>

@@ -1,11 +1,29 @@
 <p>login works!</p>
-        
-<form>
+  <style>
+    
+    .inval{border: 3px solid red;}
+    .val{border: 3px solid green;}
+  </style>      
+<form #frm="ngForm" (ngSubmit)="validate(frm.value)">
+    {{frm.value | json}}<br><br>
     <label>Enter username</label>
-        <input type="text" id="uid" class="form-control" />
+   
+        <input type="text" required pattern="[a-zA-Z]+" #u="ngModel" name="uid" ngModel class="form-control" [class.val]="u.valid && u.touched" [class.inval]="u.invalid && u.touched"/>
+       <!-- <label>Touched</label> {{u.touched}}<br>
+       <label>UnTouched</label> {{u.untouched}}<br>
+       <label>Dirty</label> {{u.dirty}}<br>
+       <label>pristine</label>    {{u.pristine}}<br>
+       <label>valid</label> {{u.valid}}<br>
+       <label>InValid</label> {{u.invalid}}<br>  -->
+       
+        
+       <div *ngIf="u.errors?.['required'] && u.touched &&u.invalid" >Enter UserName</div>
+       <div *ngIf="u.errors?.['pattern'] && u.touched" >Enter Alphabel</div>
     <label>Enter Password</label>
-        <input type="password" id="pwd" class="form-control" />
-    <input type="button" value="Login"  class="btn btn-primary" (click)="validate()"/>
+        <input type="password" required name="pwd" ngModel class="form-control" />
+      
+        
+    <input type="submit" value="Login"  class="btn btn-primary" [disabled]="frm.form.invalid"/>
     
     
     </form>
